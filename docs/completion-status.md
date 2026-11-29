@@ -1,6 +1,8 @@
 # Nicholas's deliverables: completion and dependencies
 
-28 November 2026. Prepared locally on `nicholas/project-integration-20261128`. Remote publication status must be checked separately; creating these files does not enact repository rules or notify teammates.
+Prepared 28 November; updated 29 November 2026. Documents and tools are prepared for review on `nicholas/team-workflow-20261129`. The separately verified asset repair remains on the local `nicholas/project-integration-20261128` branch. Creating these files does not enact repository rules or grant collaborators access.
+
+GitHub sign-in succeeded as `maddenic`, but upstream push access was denied. GitHub also rejected new LFS-object uploads to the public fork. The review branch therefore excludes the asset repair and retains a clear maintainer handover.
 
 | Commitment | Work completed in this branch | What remains before closure |
 |---|---|---|

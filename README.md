@@ -4,6 +4,8 @@ Unity headset prototype for two-user UAV shape and component-layout review. The 
 
 ## Current baseline
 
+**Review-branch boundary (29 November):** this branch contains project documentation and workflow/checking tools. The LFS repair was validated separately on a local integration branch, but is not included here: GitHub rejected new LFS uploads to the public fork. A maintainer must publish that repair from the upstream repository. See [the repair handover](docs/lfs-repair-handover.md).
+
 - Candidate source baseline: `414958f6f14767f2504a58b15b6c543fe6d8e851`, published 12 November 2026; remote checked again on 28 November.
 - Editor: **Unity 6000.6.7f1**, from `ProjectSettings/ProjectVersion.txt`.
 - Scene: `Assets/Scenes/DroneRoom.unity`.

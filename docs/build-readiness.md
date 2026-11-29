@@ -3,6 +3,8 @@
 Candidate application source: `414958f6f14767f2504a58b15b6c543fe6d8e851`.
 LFS correction: `40bae4e` on the integration branch. No application code or asset content changed in that correction.
 
+**Publication boundary, 29 November:** the results below were measured on the full local integration checkout containing `40bae4e`. That repair is not part of the fork's documentation/workflow review branch. GitHub refused new LFS objects on the public fork, and the authenticated account does not have upstream push rights. The upstream baseline therefore retains the original LFS mismatch until a maintainer publishes the repair.
+
 ## Verified
 
 - Full checkout and LFS pull completed.
