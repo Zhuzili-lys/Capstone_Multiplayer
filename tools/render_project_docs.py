@@ -71,7 +71,7 @@ def render(destination):
             card.append(f'<dt>{field.title()}</dt><dd>{html.escape(c[field])}</dd>')
         cards.append(''.join(card) + '</dl></article>')
     (ROOT / 'docs/success-criteria.md').write_text('\n'.join(md), encoding='utf-8')
-    overview = '<table><tr><th>ID</th><th>Objective</th><th>Owner input</th><th>Current status</th></tr>' + ''.join('<tr>' + ''.join('<td>' + html.escape(c[k]) + '</td>' for k in ('id','objective','owner','status')) + '</tr>' for c in data['criteria']) + '</table>'
+    overview = '<table class="criteria-overview"><tr><th>ID</th><th>Objective</th><th>Owner input</th><th>Current status</th></tr>' + ''.join('<tr>' + ''.join('<td>' + html.escape(c[k]) + '</td>' for k in ('id','objective','owner','status')) + '</tr>' for c in data['criteria']) + '</table>'
     sections = []
     for key, name in [('definition','project-definition.md'), ('criteria',None), ('integration','integration-and-generative-interface.md'), ('workflow','../CONTRIBUTING.md'), ('readiness','build-readiness.md'), ('status','completion-status.md')]:
         if name:
@@ -81,6 +81,7 @@ def render(destination):
         sections.append(f'<section id="{key}">{content}</section>')
     css = 'body{font:16px/1.55 system-ui,sans-serif;color:#192d3b;max-width:1120px;margin:40px auto;padding:0 24px}h1{font-size:36px}h2{font-size:28px;border-top:3px solid #247787;padding-top:25px;margin-top:42px}h3{font-size:21px}a{color:#075e82}nav{display:flex;gap:18px;flex-wrap:wrap;padding:16px;background:#e9f2f5}aside{background:#fff1cf;padding:18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #c7d4db;text-align:left;vertical-align:top;padding:10px}th{background:#eaf2f5}.table{overflow-x:auto}article{border:1px solid #c7d4db;border-left:5px solid #247787;padding:8px 22px;margin:22px 0}dt{font-weight:700;margin-top:12px}dd{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2f5;padding:16px;font-size:13px}code{background:#edf2f5;overflow-wrap:anywhere}@media print{body{font-size:10pt;max-width:none;margin:0}nav{display:none}h2,h3,dt{break-after:avoid}tr{break-inside:avoid}article{break-inside:auto}table{font-size:9pt}a{color:inherit}}'
     page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nicholas — Capstone deliverables</title><style>' + css + '</style><h1>Nicholas: capstone deliverables</h1><p>28 November 2026 · Prepared for team review · Measured results and approvals remain explicitly open</p><nav>' + ''.join(f'<a href="#{key}">{label}</a>' for key,label in [('definition','Project definition'),('criteria','Success criteria'),('integration','Integration'),('workflow','Team workflow'),('status','Completion status')]) + '</nav>' + ''.join(sections) + '</html>'
+    page = page.replace('</style>', '.criteria-overview td:first-child{white-space:nowrap}</style>')
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(page, encoding='utf-8')
     print(f'Rendered {len(data["criteria"])} criteria to {destination}')

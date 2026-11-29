@@ -1,6 +1,6 @@
 # Nicholas's deliverables: completion and dependencies
 
-Prepared 28 November; updated 29 November 2026. Documents and tools are prepared for review on `nicholas/team-workflow-20261129`. The separately verified asset repair remains on the local `nicholas/project-integration-20261128` branch. Creating these files does not enact repository rules or grant collaborators access.
+Prepared 28 November; updated 30 November 2026. Documents and tools are prepared for review on `nicholas/team-workflow-20261129`. The separately verified asset repair remains on the local `nicholas/project-integration-20261128` branch. Creating these files does not enact repository rules or grant collaborators access.
 
 GitHub sign-in succeeded as `maddenic`, but upstream push access was denied. GitHub also rejected new LFS-object uploads to the public fork. The review branch therefore excludes the asset repair and retains a clear maintainer handover.
 
@@ -13,7 +13,7 @@ The documentation/workflow branch is published as [draft pull request #1](https:
 | Master success criteria | Structured matrix and readable version with metric, procedure, acceptance proposal, rationale, owner and status | Reconcile Mustafa/Yusheng/Yicheng contributions; pilot and freeze open numerical limits |
 | Version-control system | README, contributor workflow, PR template, read-only source checks; 279 legacy assets converted to correct LFS pointers without content changes | Publish/review branch, configure remote rules where supported, and complete 4/4 onboarding |
 | Generative coordination | Interface decision record, sample requirements, compatibility criteria and end-to-end procedure | Contact external team, receive sample and agree responsibilities/dates/interface |
-| Integrated build | Full baseline checkout and source-readiness tooling; candidate code identified | Install pinned editor/modules where absent, compile, reconcile team features, build and test headsets |
+| Integrated build | Pinned editor/Android modules installed, matching package metadata restored, editor compilation/profile creation completed, 19 readiness checks pass | Finish APK build, reconcile team features, and test headsets |
 | Request Quest hardware (register action 09) | Request text below | Confirm whether already requested, then send/arrange allocation if outstanding |
 
 The criteria are a substantive draft, not a completed evaluation. No team input, approval, measured result, headset verification or external agreement has been invented.

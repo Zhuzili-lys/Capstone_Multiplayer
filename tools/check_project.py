@@ -1,9 +1,25 @@
 """Read-only source/readiness checks. Does not compile Unity or test a headset."""
 import argparse
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
+
+
+RENDER_METADATA_FILES = (
+    'com.unity.render-pipelines.core/Editor-PrivateShared/Tools/Converter/ReadonlyMaterialConverter/ReadonlyMaterialConverter.MaterialReferenceBuilder.cs',
+    'com.unity.render-pipelines.core/Editor-PrivateShared/Tools/Converter/ReadonlyMaterialConverter/ReadonlyMaterialConverter.MaterialReferenceChanger.cs',
+    'com.unity.render-pipelines.universal/Tests/Editor/Tools/Converters/ReadonlyMaterialConverter/ReadonlyMaterialConverterTests.MaterialReferenceBuilder.cs',
+    'com.unity.render-pipelines.universal/Tests/Editor/Tools/Converters/ReadonlyMaterialConverter/ReadonlyMaterialConverterTests.MaterialReferenceChanger.cs',
+)
+
+
+def extended_path(path):
+    """Let the checker inspect paths that the Windows installer can truncate."""
+    if os.name == 'nt' and not str(path).startswith('\\\\?\\'):
+        return Path('\\\\?\\' + str(path.absolute()))
+    return path
 
 
 def check(root, editor_root):
@@ -26,6 +42,12 @@ def check(root, editor_root):
     record("Pinned editor installed", expected != "UNKNOWN" and editor.is_file(), str(editor))
     android = editor.parent / "Data/PlaybackEngines/AndroidPlayer"
     record("Android support directory", android.is_dir(), str(android))
+    if '"com.unity.render-pipelines.universal"' in read('Packages/manifest.json'):
+        builtin = extended_path(editor.parent / 'Data/Resources/PackageManager/BuiltInPackages')
+        missing = [str(builtin / relative) for relative in RENDER_METADATA_FILES
+                   if not (builtin / relative).is_file()
+                   or not Path(str(builtin / relative) + '.meta').is_file()]
+        record('Bundled render-pipeline source and metadata', not missing, missing)
     record("Force Text", bool(re.search(r"m_SerializationMode:\s*2\b", read("ProjectSettings/EditorSettings.asset"))), "Expected m_SerializationMode: 2")
     record("Visible meta files", "m_Mode: Visible Meta Files" in read("ProjectSettings/VersionControlSettings.asset"), "ProjectSettings/VersionControlSettings.asset")
 

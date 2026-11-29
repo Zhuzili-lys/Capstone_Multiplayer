@@ -1,4 +1,4 @@
-# Baseline readiness — 28 November 2026
+# Baseline validation — updated 30 November 2026
 
 Candidate application source: `414958f6f14767f2504a58b15b6c543fe6d8e851`.
 LFS correction: `40bae4e` on the integration branch. No application code or asset content changed in that correction.
@@ -16,16 +16,22 @@ LFS correction: `40bae4e` on the integration branch. No application code or asse
 - Force Text and Visible Meta Files are configured.
 - No unresolved LFS pointers were found in working-tree Assets.
 - Asset files have metadata; metadata GUIDs are valid and no duplicates were found.
-- Eight validator tests passed, covering missing editor, unresolved pointer, duplicate GUID, missing metadata, invalid package JSON, missing scene, sparse checkout and a valid fixture.
+- Nine validator tests passed, covering missing editor, unresolved pointer, duplicate GUID, missing metadata, invalid package JSON, missing scene, sparse checkout, missing bundled render-pipeline metadata and a valid fixture.
 
-## Not ready for a build on the inspected machine
+## Editor installation and compilation
 
-The pinned editor **6000.6.7f1** and its Android support directory were not found in the standard Unity Hub editor location. Installed versions inspected were 6000.3.25f1 and 6000.6.1f1. Supply a different installation root to the checker if the exact editor is installed elsewhere. Do not silently change ProjectVersion.txt to make this check pass.
+The first check found no pinned editor or Android support. Unity **6000.6.7f1**, Android Build Support, SDK/NDK, CMake and OpenJDK have since been installed under `%LOCALAPPDATA%\Unity\Editors` and registered with Unity Hub. The original default installation path was restored; existing 6000.3.25f1 and 6000.6.1f1 editors were retained.
 
-The readiness run returned **16 passes and 2 failures**, both concerning that editor installation and Android support. This is a source/setup result, not compilation success. The checker does not verify SDK completeness, cloud access, generated Android permissions, Unity event bindings or runtime behaviour.
+The first real compile failed with CS0246 for `MaterialReferenceChanger`. Four render-pipeline source files lacked `.meta` files in the new installation/cache; the two core metadata paths were exactly 260 characters long. This is consistent with the [installer/path-length issue described by Unity](https://discussions.unity.com/t/errors-when-creating-a-new-unity-6-3-urp-project-the-type-or-namespace-name-materialreferencechanger-could-not-be-found/1701487/31).
+
+The existing 6000.6.1f1 installation contained the same render-pipeline package version (17.6.0), byte-identical source files and their original metadata. Only those four matching metadata files were restored to both the new installation and project cache (eight metadata writes). Source hashes and paths were recorded locally. No application C# code or package versions changed. Do not invent new package GUIDs or copy metadata from unrelated source versions.
+
+After repair, editor compilation completed sufficiently to create `Assets/Settings/Build Profiles/Android.asset`; the profile-creation command exited successfully. The Android build has started and accepted the numeric Android-target fallback, but the generated profile's empty platform GUID produces a warning. Existing XR sample deprecation warnings are also recorded.
+
+The updated readiness checker returns **19 passes, zero failures** on the full repaired checkout, including the new bundled-metadata check. This source/setup check does not establish cloud access, generated Android permissions, Unity event bindings or runtime behaviour.
 
 ## Remaining build evidence
 
-Install/locate the exact editor and Android modules, resolve packages, compile, record the active session mode and reconcile the missing team changes. Then build and test the APK according to the integration procedure. Passthrough/import updates, generative samples and a team-wide inventory are still missing from this baseline.
+Finish and inspect the APK build, record the active session mode and reconcile missing team changes. Then test the APK according to the integration procedure. Passthrough/import updates, generative samples and a team-wide inventory are still missing from this baseline.
 
-No Unity compile, APK build, physical headset test or remote collaboration test was completed in this audit. Remote branch publication and branch-protection configuration are separate from these local results.
+The APK build is in progress at this update; no packaging pass is claimed yet. No physical headset or remote-collaboration test has been completed, and ADB reported no connected devices. Remote publication of the LFS correction and branch-protection configuration remain separate access-dependent tasks.

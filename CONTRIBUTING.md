@@ -4,6 +4,8 @@ Working agreement proposed by Nicholas, 28 November 2026. The files are prepared
 
 ## First-time setup
 
+The repository owner must grant collaborator access to each developer before the direct-push workflow below can work. GitHub sign-in alone does not grant repository permissions. `maddenic` was authenticated successfully but had only read access when checked on 29 November; Mustafa's and Yicheng's GitHub handles still need confirmation. Ask the owner to verify all four invitations are accepted. A fork can carry documentation/code review, but GitHub rejected new LFS-object uploads to this public fork, so the asset repair needs upstream write access.
+
 Install Git, Git LFS and the exact editor in `ProjectSettings/ProjectVersion.txt`, including Android Build Support, SDK/NDK and OpenJDK. Use a local folder outside OneDrive/Teams synchronisation, for example `C:\Dev`.
 
 ```powershell

@@ -1,11 +1,12 @@
 """Exercise failure cases that could otherwise produce a false readiness pass."""
 import tempfile
+import shutil
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from check_project import check
+from check_project import check, RENDER_METADATA_FILES, extended_path
 
 
 class ReadinessChecks(unittest.TestCase):
@@ -73,6 +74,19 @@ class ReadinessChecks(unittest.TestCase):
 
     def test_sparse_checkout(self):
         self.assertEqual(self.report(sparse=True)['readiness'], 'FAIL')
+
+    def test_installer_missing_render_metadata(self):
+        self.write('Packages/manifest.json', '{"dependencies":{"com.unity.render-pipelines.universal":"17.6.0"}}')
+        builtin = extended_path(self.editors / '6000.6.7f1/Editor/Data/Resources/PackageManager/BuiltInPackages')
+        self.addCleanup(lambda: shutil.rmtree(builtin, ignore_errors=True))
+        for relative in RENDER_METADATA_FILES:
+            source = builtin / relative
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text('// fixture', encoding='utf-8')
+            Path(str(source) + '.meta').write_text('guid: ' + 'b' * 32, encoding='utf-8')
+        self.assertEqual(self.report()['readiness'], 'PASS')
+        Path(str(builtin / RENDER_METADATA_FILES[1]) + '.meta').unlink()
+        self.failed('Bundled render-pipeline source and metadata')
 
 
 if __name__ == '__main__':
