@@ -1,3 +1,5 @@
+> Historical handover, reviewed 28 November 2026. The four UAV scripts now contain network code, so the offline-only descriptions and network-conversion TODOs below are stale. Use [README.md](README.md), [the integration procedure](docs/integration-and-generative-interface.md) and current source. Runtime networking, authority and headset behaviour still require tests. The legacy LFS pointer mismatch is repaired on the integration branch; see [readiness evidence](docs/build-readiness.md).
+
 # 交接上下文：VR 双人协同无人机设计（Capstone）
 
 > 用途：迁移会话时，把本文件内容作为上下文提供给 AI 助手，即可无缝继续。
