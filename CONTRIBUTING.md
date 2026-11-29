@@ -18,6 +18,8 @@ Do not open the source-audit copy as a working baseline until its complete-check
 
 Add the project in Unity Hub using **6000.6.7f1**. Open `Assets/Scenes/DroneRoom.unity`. Record package-resolution and compiler errors. Verify access to the correct Unity cloud project with Yusheng; do not substitute a new cloud project merely to dismiss configuration errors.
 
+The readiness checker currently targets Windows editor paths. If your editor is installed outside the standard Hub directory, pass its parent installation root, for example `python tools/check_project.py --editor-root "$env:LOCALAPPDATA\Unity\Editors" --output readiness.json` in PowerShell. A source-check pass is not an Android build or headset test.
+
 ## Daily work
 
 1. Record your task and the scripts, prefabs or scenes you intend to change. Agree one active editor for a shared scene/prefab; use separate feature prefabs/scenes where practical.

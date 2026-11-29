@@ -4,6 +4,8 @@ Prepared 28 November; updated 29 November 2026. Documents and tools are prepared
 
 GitHub sign-in succeeded as `maddenic`, but upstream push access was denied. GitHub also rejected new LFS-object uploads to the public fork. The review branch therefore excludes the asset repair and retains a clear maintainer handover.
 
+The documentation/workflow branch is published as [draft pull request #1](https://github.com/Zhuzili-lys/Capstone_Multiplayer/pull/1). Upstream main is unchanged. The draft PR requests review of the proposed material; it does not mean the team has adopted it.
+
 | Commitment | Work completed in this branch | What remains before closure |
 |---|---|---|
 | Consolidate feedback | Traceable feedback-response table covering 13 November and the reported 27 November meeting | Check the recording for precise new requirements |
