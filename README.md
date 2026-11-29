@@ -24,5 +24,6 @@ Unity headset prototype for two-user UAV shape and component-layout review. The 
 - [Master success-criteria matrix](docs/success-criteria.md) — generated from [structured criteria](docs/success-criteria.json)
 - [Generative interface and integrated-build procedure](docs/integration-and-generative-interface.md)
 - [Completion status and requests](docs/completion-status.md)
+- [Build-readiness evidence](docs/build-readiness.md) and [local project inventory](docs/local-project-inventory.md)
 
 `HANDOFF.md` is an older handover and contains stale implementation descriptions. For example, its offline-only script description predates the network conversion. Use the current source, the pinned editor and measured test evidence; reconcile outstanding authority and event-binding details during integration.
