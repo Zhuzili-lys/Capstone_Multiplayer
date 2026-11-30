@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">UAV collaboration and proposed generative interface</title>
+<desc id="desc">Two headset clients exchange model state through the configured networking authority. The external generative component connects through a proposed validation and adaptation interface which has not yet been agreed.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#287585"/></marker></defs>
+<rect width="1200" height="500" rx="8" fill="#f5f8fa"/>
+<g font-family="Arial,sans-serif" fill="#183344">
+<text x="30" y="38" font-size="23" font-weight="bold">Existing source roles and proposed integration boundary</text>
+<g fill="white" stroke="#287585" stroke-width="2">
+<rect x="30" y="95" width="290" height="115" rx="8"/><rect x="30" y="290" width="290" height="115" rx="8"/>
+<rect x="425" y="180" width="325" height="145" rx="8"/>
+<rect x="855" y="85" width="315" height="110" rx="8" stroke-dasharray="7 5"/>
+<rect x="855" y="285" width="315" height="120" rx="8" stroke-dasharray="7 5"/>
+</g>
+<g font-size="18">
+<text x="48" y="124" font-weight="bold">Client A — headset</text><text x="48" y="153">Input, local reconstruction</text><text x="48" y="181">and display of shared state</text>
+<text x="48" y="319" font-weight="bold">Client B — headset</text><text x="48" y="348">Input, local reconstruction</text><text x="48" y="376">and display of shared state</text>
+<text x="444" y="211" font-weight="bold">Networked UAV state</text><text x="444" y="241">Parameters, pose, hidden parts,</text><text x="444" y="268">axis and exploded state</text><text x="444" y="301" font-size="16">Authority mode: verify at runtime</text>
+<text x="873" y="116" font-weight="bold">External generative component</text><text x="873" y="145">Parameters, CAD or mesh?</text><text x="873" y="173">Output contract not confirmed</text>
+<text x="873" y="316" font-weight="bold">Proposed validation / adapter</text><text x="873" y="345">Units, IDs, schema and features</text><text x="873" y="374">State or asset distribution</text>
+</g>
+<g fill="none" stroke="#287585" stroke-width="2.5" marker-end="url(#arrow)">
+<path d="M320 152L425 222" marker-start="url(#arrow)"/><path d="M320 347L425 282" marker-start="url(#arrow)"/>
+<path d="M1013 195V285" stroke-dasharray="7 5"/><path d="M855 345L750 285" stroke-dasharray="7 5"/>
+</g>
+<text x="30" y="450" font-size="16">Solid: roles present in source, not proof of a successful runtime test.</text>
+<text x="30" y="478" font-size="16">Dashed: proposed external integration. Local-network and physically remote operation require separate tests.</text>
+</g></svg>
