@@ -28,4 +28,6 @@ Unity headset prototype for two-user UAV shape and component-layout review. The 
 - [Completion status and requests](docs/completion-status.md)
 - [Build-readiness evidence](docs/build-readiness.md) and [local project inventory](docs/local-project-inventory.md)
 
+The Android profile is at `Assets/Settings/Build Profiles/Android.asset`. A local baseline APK was built and verified on 30 November; see the build evidence for its checksum, generated-settings boundary and untested hardware/network behaviour. This is not yet the combined work of all four members.
+
 `HANDOFF.md` is an older handover and contains stale implementation descriptions. For example, its offline-only script description predates the network conversion. Use the current source, the pinned editor and measured test evidence; reconcile outstanding authority and event-binding details during integration.

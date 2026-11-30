@@ -1,8 +1,8 @@
 # Master success-criteria matrix
 
-Version 0.2 | 2026-11-28
+Version 0.3 | 2026-11-30
 
-Proposed; no team or supervisor approval recorded. No evaluation results collected.
+Proposed; no team or supervisor approval recorded. Local setup and APK build evidence are recorded separately; no final criterion acceptance is claimed.
 
 Pilot counts find defects and assess measurement methods; they do not establish population reliability. Freeze procedures and justified thresholds before final data collection. Record all failures and timeouts. Distinguish deterministic software tolerances from human-task tolerances.
 
@@ -148,7 +148,7 @@ Pilot counts find defects and assess measurement methods; they do not establish 
 
 **Evidence:** APK hash, commit, device/OS/refresh, profiler export, task logs and passthrough evidence.
 
-**Status:** Draft; passthrough reported configured but untested; hardware results absent.
+**Status:** Baseline APK built and integrity/signature verified on 30 November; headset operation and passthrough remain untested.
 
 ## SC-10 — O5: four-person reproducible development
 
@@ -164,7 +164,7 @@ Pilot counts find defects and assess measurement methods; they do not establish 
 
 **Evidence:** Four onboarding records, pull requests/reviews, source checks, build log, APK hash and hardware test.
 
-**Status:** Workflow prepared; onboarding/build/headset acceptance incomplete.
+**Status:** Workflow and draft PR prepared; local baseline APK built and verified. Four-person onboarding, clean-clone build and headset acceptance remain incomplete.
 
 ## SC-11 — Conditional O6: improved design-review outcome
 

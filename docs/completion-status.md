@@ -13,7 +13,7 @@ The documentation/workflow branch is published as [draft pull request #1](https:
 | Master success criteria | Structured matrix and readable version with metric, procedure, acceptance proposal, rationale, owner and status | Reconcile Mustafa/Yusheng/Yicheng contributions; pilot and freeze open numerical limits |
 | Version-control system | README, contributor workflow, PR template, read-only source checks; 279 legacy assets converted to correct LFS pointers without content changes | Publish/review branch, configure remote rules where supported, and complete 4/4 onboarding |
 | Generative coordination | Interface decision record, sample requirements, compatibility criteria and end-to-end procedure | Contact external team, receive sample and agree responsibilities/dates/interface |
-| Integrated build | Pinned editor/Android modules installed, matching package metadata restored, editor compilation/profile creation completed, 19 readiness checks pass | Finish APK build, reconcile team features, and test headsets |
+| Integrated build | Pinned editor/Android modules installed, matching package metadata restored, 19 readiness checks pass; baseline APK built and archive/signature/manifest verified | Reconcile team features; repeat clean-clone build; test headsets and collaboration |
 | Request Quest hardware (register action 09) | Request text below | Confirm whether already requested, then send/arrange allocation if outstanding |
 
 The criteria are a substantive draft, not a completed evaluation. No team input, approval, measured result, headset verification or external agreement has been invented.

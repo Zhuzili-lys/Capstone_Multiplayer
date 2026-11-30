@@ -1,7 +1,7 @@
 {
-  "version": "0.2",
-  "date": "2026-11-28",
-  "approval": "Proposed; no team or supervisor approval recorded. No evaluation results collected.",
+  "version": "0.3",
+  "date": "2026-11-30",
+  "approval": "Proposed; no team or supervisor approval recorded. Local setup and APK build evidence are recorded separately; no final criterion acceptance is claimed.",
   "rules": "Pilot counts find defects and assess measurement methods; they do not establish population reliability. Freeze procedures and justified thresholds before final data collection. Record all failures and timeouts. Distinguish deterministic software tolerances from human-task tolerances.",
   "criteria": [
     {
@@ -74,7 +74,7 @@
       "procedure": "Use the same APK on each target headset; record OS, refresh rate and mode. Pilot a 10-minute fixed feature sequence with profiling. If supplied, toggle passthrough and repeat interactions; test on each supported device. Record thermal/runtime conditions and all interruptions.",
       "acceptance": "No crash during the finite pilot, successful launch and correct scripted controls. Passthrough, if included, shows the real environment while retaining the agreed virtual interactions/state. Freeze sustained frame-time/missed-frame limits and final duration after pilot; at 72 Hz the nominal frame interval is 13.89 ms.",
       "justification": "The frame interval follows 1000/refresh-rate, not an arbitrary FPS claim. A ten-minute pilot exposes basic faults but cannot establish long-session stability. Passthrough does not prove physical-object alignment/tracking.",
-      "evidence": "APK hash, commit, device/OS/refresh, profiler export, task logs and passthrough evidence.", "status": "Draft; passthrough reported configured but untested; hardware results absent."
+      "evidence": "APK hash, commit, device/OS/refresh, profiler export, task logs and passthrough evidence.", "status": "Baseline APK built and integrity/signature verified on 30 November; headset operation and passthrough remain untested."
     },
     {
       "id": "SC-10", "objective": "O5: four-person reproducible development", "owner": "Nicholas; all four members",
@@ -82,7 +82,7 @@
       "procedure": "Each member clones the same agreed commit with LFS, uses the pinned editor and opens DroneRoom. Record import/compile results. A second machine builds the APK; run the defined two-device smoke sequence. Exercise one small task-branch/PR/review cycle per member.",
       "acceptance": "4/4 members reproduce the editor baseline and demonstrate the workflow; clean-clone Android build and device smoke test pass at the recorded commit. No unresolved asset pointers or missing metadata; no unique local work silently overwritten.",
       "justification": "The four-member count comes directly from the team requirement. Reproduction verifies shared source completeness; it is not a scientific claim that the interface improves design review.",
-      "evidence": "Four onboarding records, pull requests/reviews, source checks, build log, APK hash and hardware test.", "status": "Workflow prepared; onboarding/build/headset acceptance incomplete."
+      "evidence": "Four onboarding records, pull requests/reviews, source checks, build log, APK hash and hardware test.", "status": "Workflow and draft PR prepared; local baseline APK built and verified. Four-person onboarding, clean-clone build and headset acceptance remain incomplete."
     },
     {
       "id": "SC-11", "objective": "Conditional O6: improved design-review outcome", "owner": "Nicholas; team",
