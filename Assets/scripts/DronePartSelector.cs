@@ -3,6 +3,7 @@ using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.XR.CoreUtils;
 
 /// <summary>
 /// Select and hide drone parts with EITHER controller (board functions: "Select part" and "Show / hide").
@@ -59,12 +60,16 @@ public class DronePartSelector : NetworkBehaviour
         default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     bool hiddenDirty;   // the shared list changed and the visuals need re-applying
+    float nextControllerLookup;
 
     void OnEnable()
     {
         block = new MaterialPropertyBlock();
         right = MakeHand("Right", "RightHand");
         left  = MakeHand("Left",  "LeftHand");
+        right.line = MakeLine("Right Selection Ray");
+        left.line = MakeLine("Left Selection Ray");
+        nextControllerLookup = 0f;
     }
 
     void Start()
@@ -78,8 +83,6 @@ public class DronePartSelector : NetworkBehaviour
         // so the selection matches the white line you see.
         right.aim = FindAim(rayOrigin);
         left.aim  = FindAim(leftRayOrigin);
-        right.line = MakeLine("Right Selection Ray");
-        left.line  = MakeLine("Left Selection Ray");
 
         Debug.Log($"DronePartSelector: right ray = {(right.aim ? right.aim.name : "NOT FOUND")}, " +
                   $"left ray = {(left.aim ? left.aim.name : "NOT FOUND")}");
@@ -106,23 +109,42 @@ public class DronePartSelector : NetworkBehaviour
         lr.endWidth = 0.003f;
         lr.useWorldSpace = true;
         lr.material = new Material(Shader.Find("Sprites/Default"));
-        lr.enabled = showSelectionRay;
+        lr.enabled = false;
         return lr;
     }
 
     static Transform FindController(string exactName)
     {
-        var go = GameObject.Find(exactName);
-        return go != null ? go.transform : null;
+        // The modality manager can temporarily deactivate controllers at startup.
+        // Scope discovery to the local camera's rig, never a remote player's avatar.
+        var camera = Camera.main;
+        var rig = camera != null ? camera.GetComponentInParent<XROrigin>() : null;
+        if (rig == null) return null;
+        foreach (var t in rig.GetComponentsInChildren<Transform>(true))
+            if (t.name == exactName) return t;
+        return null;
     }
 
     void OnDisable()
     {
         foreach (var h in new[] { right, left })
         {
-            h?.select.Disable();
-            h?.hide.Disable();
+            if (h == null) continue;
+            h.select.Dispose();
+            h.hide.Dispose();
+            if (h.line != null)
+            {
+                Destroy(h.line.sharedMaterial);
+                Destroy(h.line.gameObject);
+            }
         }
+        selected = null;
+        var oldRight = right?.hovered;
+        var oldLeft = left?.hovered;
+        if (right != null) right.hovered = null;
+        if (left != null) left.hovered = null;
+        RefreshHighlight(oldRight);
+        RefreshHighlight(oldLeft);
     }
 
     public override void OnNetworkSpawn()
@@ -153,14 +175,35 @@ public class DronePartSelector : NetworkBehaviour
 
     void Update()
     {
+        if (Time.unscaledTime >= nextControllerLookup)
+        {
+            nextControllerLookup = Time.unscaledTime + 0.5f;
+            if (rayOrigin == null) rayOrigin = FindController("Right Controller");
+            if (leftRayOrigin == null) leftRayOrigin = FindController("Left Controller");
+            right.aim = FindAim(rayOrigin);
+            left.aim = FindAim(leftRayOrigin);
+        }
         if (hiddenDirty)
         {
             hiddenDirty = false;
             ApplyHiddenState();
         }
 
-        if (right.aim != null) Process(right, right.aim);
-        if (left.aim != null) Process(left, left.aim);
+        ProcessIfActive(right);
+        ProcessIfActive(left);
+    }
+
+    void ProcessIfActive(Hand hand)
+    {
+        if (hand.aim != null && hand.aim.gameObject.activeInHierarchy)
+        {
+            Process(hand, hand.aim);
+            return;
+        }
+        if (hand.line != null) hand.line.enabled = false;
+        var previous = hand.hovered;
+        hand.hovered = null;
+        RefreshHighlight(previous);
     }
 
     void Process(Hand hand, Transform origin)

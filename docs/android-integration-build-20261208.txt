@@ -1,0 +1,8 @@
+UTC 2026-12-08T12:23:16.8782021Z
+Result=Succeeded
+Errors=0
+Warnings=464
+Bytes=1484944583
+Time=00:15:36.7039942
+Output=Builds/Capstone-integration-20261208.apk
+Unity=6000.6.7f1

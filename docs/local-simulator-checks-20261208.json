@@ -1,0 +1,66 @@
+{
+    "utc": "2026-12-08T12:05:18.2794184Z",
+    "scope": "Synthetic keyboard events through the running XRI simulator. Not physical keyboard, headset, multiplayer or user acceptance testing.",
+    "checks": [
+        {
+            "name": "camera starts above floor",
+            "passed": true,
+            "detail": "(0.00, 1.36, -1.47)"
+        },
+        {
+            "name": "both local controller rays resolved",
+            "passed": true,
+            "detail": "right=Right Controller (UnityEngine.Transform); left=Left Controller (UnityEngine.Transform)"
+        },
+        {
+            "name": "right stick produces positive 45 degree Y step",
+            "passed": true,
+            "detail": "(0.00, 45.00, 0.00)"
+        },
+        {
+            "name": "holding stick does not repeat",
+            "passed": true,
+            "detail": "(0.00, 45.00, 0.00)"
+        },
+        {
+            "name": "recenter then reverse returns to start",
+            "passed": true,
+            "detail": "(0.00, 0.00, 0.00)"
+        },
+        {
+            "name": "stick click switches to X axis",
+            "passed": true,
+            "detail": "(45.00, 0.00, 0.00)"
+        },
+        {
+            "name": "second click switches to Z axis",
+            "passed": true,
+            "detail": "(0.00, 0.00, 45.00)"
+        },
+        {
+            "name": "secondary button explodes model",
+            "passed": true,
+            "detail": "exploded=True"
+        },
+        {
+            "name": "secondary button collapses model",
+            "passed": true,
+            "detail": "exploded=False"
+        },
+        {
+            "name": "left trigger selects hovered part",
+            "passed": true,
+            "detail": "Prop_2"
+        },
+        {
+            "name": "left primary hides selected part",
+            "passed": true,
+            "detail": "before=14, after=13"
+        },
+        {
+            "name": "right primary pointing away restores all parts",
+            "passed": true,
+            "detail": "before=14, after=14"
+        }
+    ]
+}

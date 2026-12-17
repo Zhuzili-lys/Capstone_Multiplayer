@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-07T09:19:59.7754105Z",
+  "scope": "Editor/local behaviour only; not RPC delivery, shared-state or headset verification.",
+  "checks": [
+    {
+      "name": "one step while held; recenter permits reverse",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "threshold boundaries and noise",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "no grip binding; right stick and click bindings",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "world Y step from arbitrary orientation",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "positive and negative steps cancel",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "axis cycle Y X Z Y",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "eight steps close full turn on every axis",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "visible centre ignores hidden renderer and handles no visible parts",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "input actions disposed and recreated after disable",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "name": "invalid hysteresis configuration repaired",
+      "passed": true,
+      "detail": "pass"
+    }
+  ]
+}

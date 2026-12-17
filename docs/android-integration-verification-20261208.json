@@ -1,0 +1,15 @@
+{
+  "apk": "Builds\\Capstone-integration-20261208.apk",
+  "bytes": 89998180,
+  "sha256": "b360828a1f8ca03d32854356ba29aa63b1b8b3fdc3ccee341d7cfcb86df175d1",
+  "zip_crc_error": null,
+  "zip_entries": 591,
+  "signature_v2_verified": true,
+  "architecture": "arm64-v8a",
+  "min_sdk": 34,
+  "target_sdk": 36,
+  "build_errors": 0,
+  "build_warnings": 464,
+  "headset_tested": false,
+  "multiplayer_tested": false
+}

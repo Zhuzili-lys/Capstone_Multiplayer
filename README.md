@@ -2,13 +2,25 @@
 
 Unity headset prototype for two-user UAV shape and component-layout review. The team integrates an external generative-design component; it is not developing that component itself.
 
-## Current baseline
+## Drone controls and simulator review
 
-**Review-branch boundary (29 November):** this branch contains project documentation and workflow/checking tools. The LFS repair was validated separately on a local integration branch, but is not included here: GitHub rejected new LFS uploads to the public fork. A maintainer must publish that repair from the upstream repository. See [the repair handover](docs/lfs-repair-handover.md).
+This branch builds on the 8 December merge of [PR #1](https://github.com/Zhuzili-lys/Capstone_Multiplayer/pull/1) at `67f5e3a`. It adds thumbstick rotation, local controller detection and an editor-only simulator setup. The team still needs to confirm any work held outside GitHub.
 
-- Candidate source baseline: `414958f6f14767f2504a58b15b6c543fe6d8e851`, published 12 November 2026; remote checked again on 28 November.
-- Editor: **Unity 6000.6.7f1**, from `ProjectSettings/ProjectVersion.txt`.
-- Scene: `Assets/Scenes/DroneRoom.unity`.
+### Try the changes
+
+1. From a clean clone, run `git fetch origin` and `git switch nicholas/drone-controls-simulator`. Keep your own work on a separate feature branch.
+2. Open `Assets/Scenes/DroneRoom.unity` in Unity **6000.6.7f1**. Press Play and focus the Game view. Stay offline for this check.
+3. Tap **L** or **J** to rotate 45°. Press **3** to change axis. Tap **2** to separate the parts and again to reassemble them.
+4. Follow the [simulator walkthrough](docs/local-simulator-progress-20261208.md) for selection, visibility and automated checks. Record the commit, device and results in the [test record](docs/test-record.md).
+
+### Evidence and limits
+
+The [9 December follow-up](docs/local-simulator-followup-20261209.md) records 12 passing automated simulator checks and separate manual observations. The [Android build record](docs/android-integration-verification-20261208.json) covers a previous local working copy with additional settings. This branch still needs a clean Unity build, Quest tests and a two-user session.
+
+The [legacy LFS issue](docs/lfs-repair-handover.md) affects 279 existing assets. This branch leaves their contents and storage unchanged. Avoid staging unrelated binary changes. Review the [team workflow](CONTRIBUTING.md) before editing shared scenes or prefabs.
+
+### Project context
+
 - Network stack includes Netcode for GameObjects and Unity multiplayer services. **The active authority/session mode must be verified before ownership behaviour is accepted.**
 - Four UAV scripts contain network code. This is source evidence, not proof of successful two-headset operation.
 - Passthrough and import-menu work reported in the 27 November team messages has not been identified in this baseline.

@@ -50,21 +50,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneRotator
   stepDegrees: 45
-  longPressSeconds: 0.45
   startAxis: 0
-  rotateInput:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Rotate Input
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 7efd87af-1ed0-4700-9727-e9df1fb9fb14
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-      m_Priority: 0
-    m_Reference: {fileID: 0}
+  pushThreshold: 0.7
+  releaseThreshold: 0.3
 --- !u!114 &6644137782004217738
 MonoBehaviour:
   m_ObjectHideFlags: 0
