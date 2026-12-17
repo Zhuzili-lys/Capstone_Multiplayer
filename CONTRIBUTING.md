@@ -4,15 +4,16 @@ Working agreement proposed by Nicholas, 28 November 2026. The files are prepared
 
 ## First-time setup
 
-The repository owner must grant collaborator access to each developer before the direct-push workflow below can work. GitHub sign-in alone does not grant repository permissions. `maddenic` was authenticated successfully but had only read access when checked on 29 November; Mustafa's and Yicheng's GitHub handles still need confirmation. Ask the owner to verify all four invitations are accepted. A fork can carry documentation/code review, but GitHub rejected new LFS-object uploads to this public fork, so the asset repair needs upstream write access.
+Each contributor needs write access to push to the team repository. Nicholas verified his access on 18 December. Until main includes the LFS repair, clone the simulator branch directly in a new folder.
 
 Install Git, Git LFS and the exact editor in `ProjectSettings/ProjectVersion.txt`, including Android Build Support, SDK/NDK and OpenJDK. Use a local folder outside OneDrive/Teams synchronisation, for example `C:\Dev`.
 
 ```powershell
 git lfs install
-git clone https://github.com/Zhuzili-lys/Capstone_Multiplayer.git C:\Dev\Capstone_Multiplayer
+git clone --branch nicholas/drone-controls-simulator https://github.com/Zhuzili-lys/Capstone_Multiplayer.git C:\Dev\Capstone_Multiplayer
 cd C:\Dev\Capstone_Multiplayer
 git lfs pull
+git lfs fsck
 git status --short
 ```
 
@@ -23,6 +24,8 @@ Add the project in Unity Hub using **6000.6.7f1**. Open `Assets/Scenes/DroneRoom
 The readiness checker currently targets Windows editor paths. If your editor is installed outside the standard Hub directory, pass its parent installation root, for example `python tools/check_project.py --editor-root "$env:LOCALAPPDATA\Unity\Editors" --output readiness.json` in PowerShell. A source-check pass is not an Android build or headset test.
 
 ## Daily work
+
+Use the main-based steps below once main includes the repair. Until then, create test branches from the simulator checkout with `git switch -c feature/your-task` before editing.
 
 1. Record your task and the scripts, prefabs or scenes you intend to change. Agree one active editor for a shared scene/prefab; use separate feature prefabs/scenes where practical.
 2. Start from a clean worktree, update main and create a short task branch:

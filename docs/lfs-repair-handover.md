@@ -1,31 +1,24 @@
-# Maintainer handover: legacy LFS storage
+# Unity asset storage verification, 18 December 2026
 
-## Problem and verified local repair
+Commit `2e2ed0a` on `fix/unity-lfs-storage` changes only the storage of 279 asset paths relative to `67f5e3a`. Git now holds pointers for those files. GitHub LFS holds 259 distinct objects totalling 110,498,678 bytes. Some paths contain identical bytes.
 
-At application baseline `414958f6f14767f2504a58b15b6c543fe6d8e851`, 279 binary assets match the repository's LFS attributes but are stored as ordinary Git blobs. A full checkout reports that they should have been pointers. The new local commit `40bae4e` stores correct LFS pointers without rewriting history. SHA-256 comparison verified all 279 original Git blobs, working assets and local LFS objects, including pointer size/OID; no asset content changed.
+## Independent checkout
 
-## Why this repair is not in the review PR
+A new clone with an empty LFS cache downloaded all objects from the team repository. We compared every affected file with the original Git content and checked the pointer SHA-256, size and cached object. All 279 matched. Git LFS fsck passed and git status showed no changes.
 
-The authenticated `maddenic` account has read-only upstream access. GitHub rejected new LFS uploads to `maddenic/Capstone_Multiplayer` because it is a public fork. Publishing pointer commits without their objects would produce an incomplete checkout, so the review PR contains only documentation/workflow/tooling changes. The local repair branch and objects are preserved.
-
-## Preferred next step
-
-Yusheng grants `maddenic` collaborator write access to `Zhuzili-lys/Capstone_Multiplayer`. Nicholas can then push the already verified repair branch and its LFS objects upstream for review. Keep this separate from a claim that the Unity build or hardware tests pass.
-
-## Maintainer alternative
-
-A maintainer with upstream/LFS upload rights can reproduce the repair in a **fresh full clone**, preserving all existing development copies:
+## Reproduce in a new folder
 
 ```powershell
 git lfs install
-git clone https://github.com/Zhuzili-lys/Capstone_Multiplayer.git C:\Dev\Capstone_LFS_Repair
-cd C:\Dev\Capstone_LFS_Repair
-git switch -c fix/lfs-storage 414958f6f14767f2504a58b15b6c543fe6d8e851
+git clone --branch fix/unity-lfs-storage https://github.com/Zhuzili-lys/Capstone_Multiplayer.git Capstone_LFS_check
+cd Capstone_LFS_check
 git lfs pull
-git add --renormalize -- Assets
-git diff --cached --stat
+git lfs fsck
+git status --short
 ```
 
-For this baseline the expected staged repair is exactly 279 assets. Confirm the staged data consists of LFS pointers to the original asset SHA-256 and size; stop if any genuine content changes or unexpected files appear. Do not run this indiscriminately on a teammate's dirty worktree. Commit the verified correction, run `git lfs fsck`, and push the branch normally so the pre-push hook uploads the objects. Do not use `GIT_LFS_SKIP_PUSH` for publication.
+Expect a successful integrity check and no status entries. This verifies asset delivery only. Preserve local edits by using a new folder if an older checkout reports unexpected modifications.
 
-After publication, reproduce the project in another full clone and verify asset availability. There is no need for a force push or history rewrite to make future checkouts consistent. Old raw blobs remain in historical commits.
+## Merge order
+
+Review the storage branch against main first. The simulator branch includes the same commit. After merging the storage change, review the simulator branch separately. Earlier commits retain the original binary blobs.

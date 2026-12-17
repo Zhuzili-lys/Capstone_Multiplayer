@@ -8,7 +8,7 @@ This branch builds on the 8 December merge of [PR #1](https://github.com/Zhuzili
 
 ### Try the changes
 
-1. From a clean clone, run `git fetch origin` and `git switch nicholas/drone-controls-simulator`. Keep your own work on a separate feature branch.
+1. Follow [first-time setup](CONTRIBUTING.md#first-time-setup) to clone the simulator branch directly. Keep your own changes on a feature branch.
 2. Open `Assets/Scenes/DroneRoom.unity` in Unity **6000.6.7f1**. Press Play and focus the Game view. Stay offline for this check.
 3. Tap **L** or **J** to rotate 45°. Press **3** to change axis. Tap **2** to separate the parts and again to reassemble them.
 4. Follow the [simulator walkthrough](docs/local-simulator-progress-20261208.md) for selection, visibility and automated checks. Record the commit, device and results in the [test record](docs/test-record.md).
@@ -17,7 +17,7 @@ This branch builds on the 8 December merge of [PR #1](https://github.com/Zhuzili
 
 The [9 December follow-up](docs/local-simulator-followup-20261209.md) records 12 passing automated simulator checks and separate manual observations. The [Android build record](docs/android-integration-verification-20261208.json) covers a previous local working copy with additional settings. This branch still needs a clean Unity build, Quest tests and a two-user session.
 
-The [legacy LFS issue](docs/lfs-repair-handover.md) affects 279 existing assets. This branch leaves their contents and storage unchanged. Avoid staging unrelated binary changes. Review the [team workflow](CONTRIBUTING.md) before editing shared scenes or prefabs.
+This branch includes the [verified LFS repair](docs/lfs-repair-handover.md). Use the [team setup instructions](CONTRIBUTING.md) to avoid checking out an older version of main with legacy asset storage.
 
 ### Project context
 
