@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &724932760443680252
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643002, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 702309658643001, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
+      propertyPath: m_Name
+      value: QuestPassthrough
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 078514d147bb5038aa7a62f4a3c9de9e, type: 3}
 --- !u!1 &95679560
 GameObject:
   m_ObjectHideFlags: 0
@@ -3279,6 +3324,7 @@ SceneRoots:
   - {fileID: 4422429682633626958}
   - {fileID: 367510380}
   - {fileID: 1489423090}
+  - {fileID: 724932760443680252}
   - {fileID: 1132672566}
   - {fileID: 514425947}
   - {fileID: 878159358}
