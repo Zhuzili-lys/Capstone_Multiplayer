@@ -14,6 +14,9 @@
 # See: https://github.com/github/gitignore/tree/main/Global
 #
 .utmp/
+/tools/__pycache__/
+/.vscode/
+/readiness*.json
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
