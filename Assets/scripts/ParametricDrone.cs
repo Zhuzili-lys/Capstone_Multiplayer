@@ -1,5 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Transformers;
@@ -34,12 +35,20 @@ public class ParametricDrone : NetworkBehaviour
     [Tooltip("Scales the whole drone so it is comfortable to inspect in VR (1 = real size).")]
     [Range(1f, 10f)] public float displayScale = 3f;
 
+    [Header("Desktop demo controls")]
+    [Tooltip("Movement speed while holding G and using WASD/R/F.")]
+    public float desktopMoveSpeed = 0.75f;
+    [Tooltip("Rotation speed while holding G and dragging with the right mouse button.")]
+    public float desktopRotateSpeed = 120f;
+
     Transform root;
     Transform bottomPlate, topPlate;
     readonly Transform[] arms = new Transform[4];
     readonly Transform[] motors = new Transform[4];
     readonly Transform[] props = new Transform[4];
     bool dirty = true;
+    bool desktopGrabHeld;
+    Camera desktopCamera;
 
     /// <summary>Raised after the drone is rebuilt from new parameters (used by ExplodedView).</summary>
     public event System.Action Rebuilt;
@@ -80,11 +89,65 @@ public class ParametricDrone : NetworkBehaviour
 
     void Update()
     {
+        UpdateDesktopGrab();
+
         if (dirty && root != null)
         {
             Apply();
             PublishParameters();
         }
+    }
+
+    void UpdateDesktopGrab()
+    {
+        Keyboard keyboard = Keyboard.current;
+        bool grabHeld = keyboard != null && keyboard.gKey.isPressed;
+        if (!grabHeld)
+        {
+            desktopGrabHeld = false;
+            return;
+        }
+
+        if (!desktopGrabHeld)
+        {
+            desktopGrabHeld = true;
+            if (IsSpawned && !IsOwner)
+                NetworkObject.ChangeOwnership(NetworkManager.LocalClientId);
+        }
+
+        if (IsSpawned && !IsOwner) return;
+
+        float dt = Time.deltaTime;
+        if (desktopCamera == null) desktopCamera = Camera.main;
+        Transform cameraTransform = desktopCamera != null ? desktopCamera.transform : null;
+        Vector3 forward = cameraTransform != null
+            ? Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized
+            : Vector3.forward;
+        Vector3 right = cameraTransform != null ? cameraTransform.right : Vector3.right;
+
+        Vector3 move = Vector3.zero;
+        if (keyboard.wKey.isPressed) move += forward;
+        if (keyboard.sKey.isPressed) move -= forward;
+        if (keyboard.dKey.isPressed) move += right;
+        if (keyboard.aKey.isPressed) move -= right;
+        if (keyboard.rKey.isPressed) move += Vector3.up;
+        if (keyboard.fKey.isPressed) move -= Vector3.up;
+        if (move.sqrMagnitude > 0f)
+            transform.position += move.normalized * desktopMoveSpeed * dt;
+
+        Mouse mouse = Mouse.current;
+        if (mouse == null) return;
+
+        if (cameraTransform != null && mouse.rightButton.isPressed)
+        {
+            Vector2 delta = mouse.delta.ReadValue();
+            transform.Rotate(cameraTransform.up, delta.x * desktopRotateSpeed * dt, Space.World);
+            transform.Rotate(cameraTransform.right, -delta.y * desktopRotateSpeed * dt, Space.World);
+        }
+
+        float wheel = mouse.scroll.ReadValue().y;
+        if (Mathf.Abs(wheel) > 0f)
+            transform.localScale *= Mathf.Pow(1.1f, wheel / 120f);
     }
 
     /// <summary>Call this from UI sliders, e.g. SetParameter(v => drone.frameSize = v).</summary>

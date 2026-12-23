@@ -53,6 +53,18 @@ public class DroneRotator : NetworkBehaviour
         if (rotateInput.action == null || rotateInput.action.bindings.Count == 0)
             rotateInput = new InputActionProperty(new InputAction("Rotate Drone", InputActionType.Button,
                 "<XRController>{RightHand}/{GripButton}"));
+
+        bool hasKeyboardBinding = false;
+        foreach (var binding in rotateInput.action.bindings)
+        {
+            if (binding.path.Equals("<Keyboard>/g", System.StringComparison.OrdinalIgnoreCase))
+            {
+                hasKeyboardBinding = true;
+                break;
+            }
+        }
+        if (!hasKeyboardBinding) rotateInput.action.AddBinding("<Keyboard>/g");
+
         rotateInput.action.Enable();
 
         currentAxis = startAxis;

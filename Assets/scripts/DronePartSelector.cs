@@ -53,6 +53,8 @@ public class DronePartSelector : NetworkBehaviour
     Transform selected;
     readonly List<Transform> hiddenParts = new List<Transform>();
     MaterialPropertyBlock block;
+    Camera desktopCamera;
+    bool desktopAim;
 
     /// <summary>Names of the parts hidden from every player. Written by the drone's owner, read by everyone.</summary>
     readonly NetworkList<FixedString64Bytes> m_HiddenParts = new NetworkList<FixedString64Bytes>(
@@ -78,11 +80,23 @@ public class DronePartSelector : NetworkBehaviour
         // so the selection matches the white line you see.
         right.aim = FindAim(rayOrigin);
         left.aim  = FindAim(leftRayOrigin);
+
+        desktopCamera = Camera.main;
+        bool hasXRControllers =
+            UnityEngine.InputSystem.XR.XRController.leftHand != null ||
+            UnityEngine.InputSystem.XR.XRController.rightHand != null;
+        desktopAim = desktopCamera != null && !hasXRControllers;
+        if (desktopAim)
+        {
+            right.aim = desktopCamera.transform;
+            left.aim = desktopCamera.transform;
+        }
+
         right.line = MakeLine("Right Selection Ray");
         left.line  = MakeLine("Left Selection Ray");
 
         Debug.Log($"DronePartSelector: right ray = {(right.aim ? right.aim.name : "NOT FOUND")}, " +
-                  $"left ray = {(left.aim ? left.aim.name : "NOT FOUND")}");
+                  $"left ray = {(left.aim ? left.aim.name : "NOT FOUND")}, desktop aim = {desktopAim}");
     }
 
     static Transform FindAim(Transform controller)
@@ -165,10 +179,23 @@ public class DronePartSelector : NetworkBehaviour
 
     void Process(Hand hand, Transform origin)
     {
+        Ray ray;
+        if (desktopAim && desktopCamera != null)
+        {
+            Vector2 pointer = Mouse.current != null
+                ? Mouse.current.position.ReadValue()
+                : new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+            ray = desktopCamera.ScreenPointToRay(pointer);
+        }
+        else
+        {
+            ray = new Ray(origin.position, origin.forward);
+        }
+
         // 1. Hover: nearest drone part along the ray (ignores controllers, hands, floor, etc.)
         Transform hit = null;
         float hitDist = maxDistance;
-        var hits = Physics.SphereCastAll(origin.position, rayRadius, origin.forward, maxDistance);
+        var hits = Physics.SphereCastAll(ray.origin, rayRadius, ray.direction, maxDistance);
         foreach (var h in hits)
         {
             if (h.collider.transform.IsChildOf(transform) && h.distance < hitDist)
@@ -182,8 +209,8 @@ public class DronePartSelector : NetworkBehaviour
         {
             hand.line.enabled = showSelectionRay;
             float len = hit != null ? hitDist : Mathf.Min(maxDistance, 3f);
-            hand.line.SetPosition(0, origin.position);
-            hand.line.SetPosition(1, origin.position + origin.forward * len);
+            hand.line.SetPosition(0, ray.origin);
+            hand.line.SetPosition(1, ray.origin + ray.direction * len);
             Color c = hit != null ? hoverColor : new Color(1f, 1f, 1f, 0.35f);
             hand.line.startColor = c;
             hand.line.endColor = c;
@@ -198,13 +225,16 @@ public class DronePartSelector : NetworkBehaviour
         }
 
         // Diagnostics: report every button press, even when nothing is hovered
-        if (hand.select.WasPressedThisFrame())
+        bool selectPressed = hand.select.WasPressedThisFrame() || DesktopSelectPressed(hand);
+        bool hidePressed = hand.hide.WasPressedThisFrame() || DesktopHidePressed(hand);
+
+        if (selectPressed)
             Debug.Log($"[{hand.name}] trigger pressed, pointing at: {(hand.hovered ? hand.hovered.name : "nothing")}");
-        if (hand.hide.WasPressedThisFrame())
+        if (hidePressed)
             Debug.Log($"[{hand.name}] primary (A/X) pressed, pointing at: {(hand.hovered ? hand.hovered.name : "nothing")}");
 
         // 2. Trigger: select the hovered part
-        if (hand.select.WasPressedThisFrame() && hand.hovered != null)
+        if (selectPressed && hand.hovered != null)
         {
             Transform old = selected;
             selected = hand.hovered;
@@ -214,12 +244,30 @@ public class DronePartSelector : NetworkBehaviour
         }
 
         // 3. Primary (A / X): hide selected part, or show all if pointing at nothing
-        if (hand.hide.WasPressedThisFrame())
+        if (hidePressed)
         {
             if (hand.hovered == null) ShowAll();
             else if (selected != null) Hide(selected);
             else Debug.Log("Nothing selected yet: point at a part and press the trigger first");
         }
+    }
+
+    static bool DesktopSelectPressed(Hand hand)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.tKey.wasPressedThisFrame) return false;
+
+        bool shiftHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+        return (hand.name == "Left") == shiftHeld;
+    }
+
+    static bool DesktopHidePressed(Hand hand)
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.digit1Key.wasPressedThisFrame) return false;
+
+        bool shiftHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+        return (hand.name == "Left") == shiftHeld;
     }
 
     void Hide(Transform part)

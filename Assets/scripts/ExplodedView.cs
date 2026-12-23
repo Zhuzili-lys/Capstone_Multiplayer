@@ -80,6 +80,14 @@ public class ExplodedView : NetworkBehaviour
     void Update()
     {
         if (toggleInput.action != null && toggleInput.action.WasPressedThisFrame()) Toggle();
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.digit2Key.wasPressedThisFrame)
+        {
+            bool shiftHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+            if (shiftHeld) SetExplodedState(false);
+            else Toggle();
+        }
     }
 
     /// <summary>Explode / collapse. Also callable from a UI button.</summary>
@@ -95,8 +103,23 @@ public class ExplodedView : NetworkBehaviour
         else RequestToggleRpc();                             // everyone else asks the owner
     }
 
+    void SetExplodedState(bool value)
+    {
+        if (!IsSpawned)
+        {
+            SetExploded(value);
+            return;
+        }
+
+        if (IsOwner) m_Exploded.Value = value;
+        else RequestSetExplodedRpc(value);
+    }
+
     [Rpc(SendTo.Owner)]
     void RequestToggleRpc() => m_Exploded.Value = !m_Exploded.Value;
+
+    [Rpc(SendTo.Owner)]
+    void RequestSetExplodedRpc(bool value) => m_Exploded.Value = value;
 
     void OnExplodedChanged(bool previous, bool current) => SetExploded(current);
 
